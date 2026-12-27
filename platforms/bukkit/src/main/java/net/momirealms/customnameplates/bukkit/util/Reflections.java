@@ -430,11 +430,7 @@ public final class Reflections {
             )
     );
 
-    public static final Field field$ClientboundRemoveEntitiesPacket$entityIds = requireNonNull(
-            ReflectionUtils.getInstanceDeclaredField(
-                    clazz$ClientboundRemoveEntitiesPacket, 0
-            )
-    );
+    public static final RemovalIds removalIds = RemovalIds.bind(clazz$ClientboundRemoveEntitiesPacket);
 
     public static final Field field$ClientboundAddEntityPacket$entityId = requireNonNull(
             ReflectionUtils.getDeclaredField(

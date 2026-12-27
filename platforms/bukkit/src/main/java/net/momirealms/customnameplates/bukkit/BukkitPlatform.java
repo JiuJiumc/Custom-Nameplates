@@ -259,7 +259,7 @@ public class BukkitPlatform implements Platform {
 
         registerPacketConsumer((player, event, packet) -> {
             try {
-                IntList intList = (IntList) Reflections.field$ClientboundRemoveEntitiesPacket$entityIds.get(packet);
+                IntList intList = Reflections.removalIds.read(packet);
                 for (int i : intList) {
                     CNPlayer removed = CustomNameplates.getInstance().getPlayer(i);
                     if (removed != null) {

@@ -3,8 +3,8 @@ plugins {
     id("com.gradleup.shadow") version "9.6.1"
 }
 
-val git : String = versionBanner()
-val builder : String = builder()
+val git : String = providers.gradleProperty("sourceRevision").orNull ?: versionBanner()
+val builder : String = providers.gradleProperty("sourceBuilder").orNull ?: builder()
 ext["git_version"] = git
 ext["builder"] = builder
 
